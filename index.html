@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CFA Simple Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- SKIP LINKS -->
+  <nav aria-label="Skip links">
+    <a href="#data-entry" class="skip-link">Skip to data entry</a>
+    <a href="#results-card" class="skip-link">Skip to results</a>
+    <a href="#visualization-card" class="skip-link">Skip to visualization</a>
+  </nav>
+
+  <!-- NOSCRIPT FALLBACK -->
+  <noscript>
+    <div class="card" style="margin:2rem auto;max-width:600px;">
+      <h2 style="font-family:Georgia,serif;color:#06005a;">Simple Calculator</h2>
+      <p><strong>JavaScript is required</strong> for the interactive version.</p>
+      <form style="margin-top:1rem;">
+        <div style="margin-bottom:1rem;">
+          <label for="fallback-a" style="display:inline-block;width:100px;">Value A:</label>
+          <input type="number" id="fallback-a" value="50" min="0" max="100" style="width:150px;">
+        </div>
+        <div style="margin-bottom:1rem;">
+          <label for="fallback-b" style="display:inline-block;width:100px;">Value B:</label>
+          <input type="number" id="fallback-b" value="20" min="0" max="50" style="width:150px;">
+          <span style="margin-left:.5rem;">%</span>
+        </div>
+        <button type="button" onclick="calculateFallback()" style="padding:.5rem 1rem;background:#1e40af;color:white;border:none;border-radius:.5rem;cursor:pointer;">
+          Calculate
+        </button>
+      </form>
+      <div id="fallback-result" style="margin-top:1rem;font-weight:bold;color:#1e40af;"></div>
+      <script>
+        function calculateFallback() {
+          const a = parseFloat(document.getElementById('fallback-a').value) || 0;
+          const b = parseFloat(document.getElementById('fallback-b').value) || 0;
+          const result = a * b;
+          document.getElementById('fallback-result').textContent = `Result: $${result.toFixed(2)}`;
+        }
+      </script>
+    </div>
+  </noscript>
+
+  <div class="container">
+    <main class="content">
+
+      <!-- CARD 1 – Equation -->
+      <section class="card" id="equation-card">
+        <h2 class="card-title">Simple Model</h2>
+        <p class="equation-intro">Result = A × B</p>
+        <p class="sr-only" id="equation-sr-desc">Result equals A times B.</p>
+
+        <div class="formula-box" style="border-left-color:#1a56db;">
+          <div class="equation-container" tabindex="0" role="math"
+               aria-describedby="equation-sr-desc"
+               aria-label="Result equals A times B">
+            <div class="mathml-equation">
+              <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+                <mrow>
+                  <mi mathcolor="#1a56db" mathvariant="bold">R</mi>
+                  <mo>=</mo>
+                  <mi mathcolor="#b34d0f" mathvariant="bold">A</mi>
+                  <mo>×</mo>
+                  <mi mathcolor="#7e22ce" mathvariant="bold">B</mi>
+                </mrow>
+              </math>
+            </div>
+            <div class="html-equation" hidden>
+              <strong style="color:#1a56db;">R</strong> =
+              <span style="color:#b34d0f;">A</span> ×
+              <span style="color:#7e22ce;">B</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MIDDLE ROW -->
+      <div class="middle-row">
+        <!-- CARD 2 – Results (FIXED: Added tabindex="-1") -->
+        <section class="card" id="results-card" tabindex="-1" aria-labelledby="results-title">
+          <h3 class="card-title" id="results-title">Results</h3>
+          <div id="results-content" aria-live="polite"></div>
+          <div id="result-announcement" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+        </section>
+
+        <!-- CARD 3 – Visualization (FIXED: Added tabindex="-1") -->
+        <section class="card" id="visualization-card" tabindex="-1" aria-labelledby="visualization-title">
+          <h3 class="card-title" id="visualization-title">Visualization</h3>
+          <div class="view-controls">
+            <button id="view-chart-btn" class="toggle-btn active" aria-pressed="true">Chart</button>
+            <button id="view-table-btn" class="toggle-btn" aria-pressed="false">Table</button>
+          </div>
+
+          <div id="chart-container" class="chart-wrapper">
+            <!-- FIXED: Removed aria-hidden="true" to allow bar button access -->
+            <canvas id="chart" role="img" aria-label="Bar chart showing calculation steps"></canvas>
+            <div id="chart-announcement" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+          </div>
+
+          <div id="table-container">
+            <table id="data-table" tabindex="0" role="region" aria-labelledby="visualization-title">
+              <caption class="sr-only">Simple data table</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Step</th>
+                  <th scope="col">Value</th>
+                </tr>
+              </thead>
+              <tbody id="table-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- CARD 4 – Data Entry -->
+      <section class="card" id="data-entry" tabindex="-1" role="region" aria-labelledby="inputs-title">
+        <h3 class="card-title" id="inputs-title">Data Entry</h3>
+
+        <div class="input-grid">
+          <div class="input-row">
+            <label for="a" class="input-label-inline">Value A:</label>
+            <div class="input-wrapper">
+              <input type="number" id="a" class="input-field-inline"
+                     min="0" max="100" step="1" value="50"
+                     aria-required="true">
+            </div>
+          </div>
+
+          <div class="input-row">
+            <label for="b" class="input-label-inline">Value B:</label>
+            <div class="input-wrapper suffix">
+              <input type="number" id="b" class="input-field-inline"
+                     min="0" max="50" step="1" value="20"
+                     aria-required="true">
+              <span class="input-suffix">%</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="validation-summary" class="validation-summary" role="alert" aria-live="polite"
+             style="display:none;">
+          <div class="validation-title">Please correct the following:</div>
+          <ul id="validation-list"></ul>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script type="module" src="./calculator.js"></script>
+  <script type="module">
+    if (!CSS.supports('math-style: normal')) {
+      document.querySelectorAll('.mathml-equation').forEach(el => el.hidden = true);
+      document.querySelectorAll('.html-equation').forEach(el => el.hidden = false);
+    }
+  </script>
+</body>
+</html>
